@@ -515,14 +515,72 @@ const cats = {
 
 /* Edit this list to change your projects.
    icon = the small drawing shown on the card (see the "icons" list above).
+   date = month and year, shown inside the flash card only.
    cats = which areas the project belongs to (the first one sets its colour).
    view3d = optional: a 3D picture of the PCB. Leave the line out for projects without one. */
 const projects = [
   {
-    title: "Edge Anomaly Detector",
+    title: "CAN Data Logger - STM32",
+    view3d: "docs/3d-can-logger.png",
+    icon: "logger",
+    date: "November 2026",
+    cats: ["pcb", "embedded"],
+    line: "A 6-layer industrial CAN data logger PCB built around an STM32G474, with isolated CAN FD, microSD and an RTC.",
+    skills: ["KiCad", "STM32G474", "6-layer PCB", "CAN FD", "USB-C", "SPI", "I2C"],
+    detail: "A standalone industrial-style CAN data logger designed in KiCad on a 6-layer PCB. An STM32G474 receives CAN messages through an isolated CAN FD transceiver, timestamps them with a DS3231M real-time clock and stores them on a microSD card. The board runs from a 9 to 32 V DC supply with input protection, and has USB-C, SWD, UART and a user button to start and stop logging. The hardware design is well advanced; the firmware is planned and not yet written.",
+    steps: [
+      "A 9 to 32 V DC input passes through a fuse, a TVS diode and an ideal-diode reverse-polarity circuit (LM74700 with a MOSFET).",
+      "A 5 V buck regulator (LMR36510) and a 3.3 V buck regulator (TPS62162) power the board.",
+      "The STM32G474 receives CAN frames through an ADM3057E isolated CAN FD transceiver, so the CAN side has its own isolated ground.",
+      "Frames are timestamped by the DS3231M RTC over I2C and stored on a microSD card over SPI.",
+      "USB-C, SWD and UART give a PC connection, programming and debugging, and a button and LED control logging."
+    ],
+    extra: "Layout strategy: separate GND and CAN_GND planes on the internal ground layers, kept apart across the isolation barrier, a six-layer stackup with ground reference planes, and compact switching loops for both regulators. Status: the schematic and most of the placement and routing are done. Final checks and the firmware are still pending, and the board is not planned for fabrication.",
+    repo: "https://github.com/kramarnath/CAN-data-logger-pcb"
+  },
+  {
+    title: "Home Automation Board - ESP32",
+    view3d: "docs/3d-home-automation.png",
+    icon: "home",
+    date: "October 2026",
+    cats: ["pcb", "embedded"],
+    line: "A 2-layer PCB that switches six mains loads from an ESP32 over Wi-Fi or Bluetooth, with its own AC-DC supply.",
+    skills: ["KiCad", "ESP32", "Relay driver", "Optocoupler", "Mains safety", "2-layer PCB"],
+    detail: "A 2-layer PCB designed in KiCad 10 that switches up to six mains loads from an ESP32-WROOM-32 over Wi-Fi or Bluetooth. The board carries its own AC-DC supply and 3.3 V regulator, so it runs directly from the mains. The PCB layout is complete. The board has not been fabricated or safety tested.",
+    steps: [
+      "A Hi-Link HLK-10M05 module converts the mains to 5 V, protected by a fuse holder, varistor, X2 capacitor and common-mode choke.",
+      "An AP63203 buck converter makes the 3.3 V supply for the ESP32.",
+      "Each ESP32 GPIO drives an optocoupler LED through a 560 \u03a9 resistor.",
+      "The optocoupler switches an S8050 transistor, which energises the relay coil, with a B330 flyback diode across the coil.",
+      "The relay contacts switch the mains live line to the load."
+    ],
+    extra: "Six relay channels: four 10 A (Omron G5Q-1A) and two 30 A (Rayex L90AS), with 5300 VRMS optocoupler isolation (SFH617A-1), a UART header with BOOT and EN buttons for flashing, 3 mm mains traces, and a 149.5 mm by 95.4 mm board. Warning: the board has mains-voltage circuitry and has not been tested or safety-certified.",
+    repo: "https://github.com/kramarnath/home-automation-pcb"
+  },
+  {
+    title: "RS-485 Motor Controller - ATmega32A",
+    view3d: "docs/3d-rs485-controller.png",
+    icon: "rs485",
+    date: "October 2026",
+    cats: ["pcb", "embedded"],
+    line: "A 4-layer PCB that switches a 12 V DC load up to 3 A over an industrial RS-485 bus, built around an ATmega32A.",
+    skills: ["KiCad", "ATmega32A", "RS-485", "4-layer PCB", "Buck converter", "MOSFET switching"],
+    detail: "A compact 4-layer PCB for remote ON/OFF switching of a 12 V DC load, such as a motor, solenoid, valve or lamp, up to 3 A, over an industrial RS-485 serial bus. It is built around an ATmega32A and an SN75176AD half-duplex transceiver, with an onboard LM2596S-5 step-down converter for the 5 V logic and an IRLZ44N MOSFET with flyback protection.",
+    steps: [
+      "12 V DC enters the board and an LM2596S-5 buck converter steps it down to a stable 5 V for the logic.",
+      "The SN75176AD transceiver converts the differential RS-485 signals on lines A and B into UART levels for the ATmega32A.",
+      "A pull-down resistor keeps the transceiver in receive mode during reset.",
+      "When the ATmega32A receives a valid ON or OFF command for its address, it switches the IRLZ44N MOSFET, which connects the load to ground.",
+      "A Schottky diode clamps the voltage spikes from inductive loads."
+    ],
+    extra: "RS-485 details: fail-safe bias resistors, a jumper-selectable 120 \u03a9 bus termination, and TX and RX status LEDs. The board also has an AVR ISP header for programming, test points and mounting holes, and measures about 75 mm by 40 mm.",
+    repo: "https://github.com/kramarnath/RS485-motor-controller"
+  },
+  {
+    title: "Edge Anomaly Detector - ESP32",
     view3d: "docs/3d-edge-anomaly.png",
     icon: "anomaly",
-    year: "2026",
+    date: "September 2026",
     cats: ["embedded", "pcb"],
     line: "A standalone ESP-12E edge device that flags unusual readings using statistics, with no cloud.",
     skills: ["ESP32", "Edge analytics", "KiCad", "4-layer PCB", "I2C"],
@@ -538,10 +596,10 @@ const projects = [
     repo: "https://github.com/kramarnath/edge-env-anomaly-detector"
   },
   {
-    title: "Capacitive Dropper Power Supply",
+    title: "Capacitive Dropper Power Supply - 7805",
     view3d: "docs/cap-drop-supply.png",
     icon: "capdrop",
-    year: "2026",
+    date: "May 2026",
     cats: ["pcb"],
     line: "A compact transformerless supply that drops mains voltage with an X2 capacitor, laid out in KiCad.",
     skills: ["KiCad", "X2 capacitor", "Zener regulation", "Mains safety", "PCB layout"],
@@ -557,10 +615,10 @@ const projects = [
     repo: "https://github.com/kramarnath/capcitor-dropper-power-supply"
   },
   {
-    title: "Proximity Machine Cut-Off Circuit",
+    title: "Proximity Machine Cut-Off Circuit - 555",
     view3d: "docs/3d-pir555.png",
     icon: "pir",
-    year: "2026",
+    date: "July 2026",
     cats: ["pcb"],
     line: "A hardware-only PIR and 555 timer cut-off that switches a mains relay, with no microcontroller.",
     skills: ["Altium Designer", "LM555", "PIR sensor", "Mains safety", "Microchip Studio"],
@@ -575,10 +633,10 @@ const projects = [
     repo: "https://github.com/kramarnath/proxi-machine-cutoff-circuit"
   },
   {
-    title: "Environmental Monitoring System",
+    title: "Environmental Monitoring System - ESP32",
     view3d: "docs/3d-env-monitor.png",
     icon: "env",
-    year: "2026",
+    date: "March 2026",
     cats: ["embedded", "pcb"],
     line: "ESP32 and MicroPython node that streams temperature and humidity to ThingSpeak over MQTT.",
     skills: ["ESP32", "MicroPython", "MQTT", "ThingSpeak", "Telegram Bot API"],
@@ -592,10 +650,10 @@ const projects = [
     repo: "https://github.com/kramarnath/env-monitoring-system-esp32"
   },
   {
-    title: "Dual-Rail Power Supply",
+    title: "Dual-Rail Power Supply - LM317/LM337",
     view3d: "docs/dual-psply-3d.png",
     icon: "dual",
-    year: "2026",
+    date: "April 2024",
     cats: ["pcb"],
     line: "An adjustable plus and minus linear supply for op-amp, audio and analog bench work.",
     skills: ["LM317", "LM337", "KiCad", "2-layer PCB", "Analog power"],
@@ -611,10 +669,10 @@ const projects = [
     repo: "https://github.com/kramarnath/dual-power-supply"
   },
   {
-    title: "Adjustable Power Supply with CC Limiting",
+    title: "Adjustable Power Supply with CC Limiting - LM317",
     view3d: "docs/3d-lm317.png",
     icon: "psu",
-    year: "2026",
+    date: "April 2024",
     cats: ["pcb"],
     line: "A 1.25 to 30 V adjustable linear supply with adjustable constant-current limiting.",
     skills: ["LM317", "LM358", "BC547", "KiCad", "schematic", "PCB layout", "ERC", "DRC"],
@@ -628,9 +686,9 @@ const projects = [
     repo: "https://github.com/kramarnath/power-supply-pcb-LM317"
   },
   {
-    title: "2.4 GHz RF Front-End Transmitter in Cadence Virtuoso",
+    title: "2.4 GHz RF Front-End Transmitter - Cadence Virtuoso",
     icon: "rf",
-    year: "2026",
+    date: "March 2026",
     cats: ["pcb"],
     line: "A 2.4 GHz transmitter front-end with mixer, VCO and power amplifier, validated post-layout.",
     skills: ["Circuit Design", "Cadence Virtuoso", "Calibre PEX", "Gilbert mixer", "LC-VCO", "Class-A PA"],
@@ -644,9 +702,9 @@ const projects = [
     repo: "https://github.com/kramarnath/rf-front-end-transmitter-cadence"
   },
   {
-    title: "Calories Burned Prediction",
+    title: "Calories Burned Prediction - XGBoost",
     icon: "ml",
-    year: "2026",
+    date: "September 2025",
     cats: ["ai"],
     line: "A machine learning project: an XGBoost model that predicts calories burned, served through a Flask web app.",
     skills: ["Python", "Machine Learning", "XGBoost", "Flask", "REST API", "Streamlit", "HTML", "CSS"],
@@ -662,9 +720,27 @@ const projects = [
     repo: "https://github.com/kramarnath/calories-burned-predictor"
   },
   {
-    title: "ESP32 Indoor Laser Communication",
+    title: "Sentiment Analyzer using BERT",
+    icon: "sentiment",
+    date: "November 2025",
+    cats: ["ai"],
+    line: "A Flask web app that uses a pre-trained multilingual BERT model to classify text as positive, neutral or negative.",
+    skills: ["Python", "BERT", "Hugging Face Transformers", "PyTorch", "Flask", "NLP"],
+    detail: "A web app that reads a piece of text and tells you whether it sounds positive, neutral or negative, and shows the probability for each 1 to 5 star rating. It uses a pre-trained multilingual BERT model from Hugging Face (nlptown/bert-base-multilingual-uncased-sentiment), so it works on several languages, not only English. The model is pre-trained and was not trained in this project.",
+    steps: [
+      "The user types text on the web page and submits it.",
+      "Flask checks that the text is not empty, and the tokenizer converts it into token IDs.",
+      "The BERT model outputs five scores, one for each star rating, and softmax turns them into probabilities.",
+      "The star rating with the highest probability is chosen and mapped to a label: 1 to 2 stars is negative, 3 is neutral, 4 to 5 is positive.",
+      "The page shows the label, the confidence, the predicted rating and a bar for each star probability."
+    ],
+    extra: "Limitations I documented: it does not identify sarcasm well, it was fine-tuned on product reviews so it can be less reliable on news or formal writing, and text longer than 512 tokens is cut off.",
+    repo: "https://github.com/kramarnath/sentiment-analyzer"
+  },
+  {
+    title: "Indoor Laser Communication - ESP32",
     icon: "laser",
-    year: "2025",
+    date: "January 2025",
     cats: ["embedded"],
     line: "A laser-based optical link that sends messages in Morse code between two ESP32 boards.",
     skills: ["ESP32", "Arduino IDE", "Morse code", "Optical link"],
@@ -678,9 +754,9 @@ const projects = [
     repo: "https://github.com/kramarnath/indoor-laser-communication-system"
   },
   {
-    title: "Self-Navigating Floor Cleaning Robot",
+    title: "Self-Navigating Floor Cleaning Robot - Arduino UNO",
     icon: "robot",
-    year: "2021",
+    date: "February 2021",
     cats: ["embedded"],
     line: "An obstacle-avoiding floor-cleaning robot using ultrasonic and IR sensors on Arduino.",
     skills: ["Arduino", "Ultrasonic sensor", "IR sensor", "Arduino IDE"],
@@ -705,6 +781,10 @@ const icons = {
   laser: '<path d="M4 19 H13 V29 H4 Z"/><path d="M13 24 H38" stroke-dasharray="2 4 9 4"/><path d="M42 12 V36"/>',
   capdrop: '<path d="M4 28 H19 M19 14 V42 M29 14 V42 M29 28 H44"/><path d="M8 9 q4 -6 8 0 t8 0 t8 0 t8 0"/>',
   dual: '<path d="M6 24 H42" stroke-dasharray="3 4" opacity=".55"/><path d="M24 5 V17 M18 11 H30"/><path d="M18 37 H30"/><path d="M10 42 H38" opacity="0"/>',
+  logger: '<path d="M14 6 H30 L36 12 V42 H14 Z"/><path d="M20 12 V6 M25 12 V6 M30 12 V6"/><path d="M19 28 H23 L25 24 L28 32 L30 28 H33"/>',
+  home: '<path d="M6 24 L24 8 L42 24"/><path d="M12 22 V40 H36 V22"/><path d="M20 40 V30 H28 V40"/>',
+  rs485: '<path d="M4 24 H44"/><path d="M14 24 V34 M34 24 V34"/><path d="M10 34 H18 V43 H10 Z M30 34 H38 V43 H30 Z"/>',
+  sentiment: '<path d="M8 10 H40 V32 H24 L14 40 V32 H8 Z"/><path d="M18 20 H18.1 M30 20 H30.1" stroke-width="3.5"/><path d="M18 26 Q24 30 30 26"/>',
   robot: '<circle cx="24" cy="26" r="16"/><circle cx="24" cy="26" r="5"/><path d="M12 14 L8 9 M36 14 L40 9"/>'
 };
 
@@ -746,7 +826,7 @@ Object.entries(cats).forEach(([key, c]) => {
   $("filters").append(f);
 });
 
-/* project cards */
+/* project cards (no date on the card; the date is inside the flash card) */
 projects.forEach((p, i) => {
   const b = mk("button", "card");
   b.style.setProperty("--c", cats[p.cats[0]].color);
@@ -756,7 +836,7 @@ projects.forEach((p, i) => {
   const th = mk("div"); thumb(p, th);
   const meta = mk("div");
   const tg = mk("div", "tags"); tagsEl(p, tg);
-  meta.append(tg, mk("span", "status", p.year));
+  meta.append(tg);
   head.append(th, meta);
   const ul = mk("ul", "chips");
   p.skills.forEach(s => ul.append(mk("li", "", s)));
@@ -770,7 +850,7 @@ function openCard(i){
   const p = projects[i];
   thumb(p, $("fThumb"));
   tagsEl(p, $("fTags"));
-  $("fStatus").textContent = p.year;
+  $("fStatus").textContent = p.date;
   $("fTitle").textContent = p.title;
   $("fDetail").textContent = p.detail;
   $("fSteps").innerHTML = ""; p.steps.forEach(s => $("fSteps").append(mk("li", "", s)));
