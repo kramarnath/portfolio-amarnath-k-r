@@ -72,7 +72,7 @@ h1 em{font-style:italic;color:var(--accent)}
 .card{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
 .card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
 .card[hidden]{display:none}
-.shot{aspect-ratio:16/10;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 18%,var(--surface)),var(--surface));display:grid;place-items:center;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.shot{aspect-ratio:16/8;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 18%,var(--surface)),var(--surface));display:grid;place-items:center;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
 .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .shot span{font-family:Fraunces,serif;font-size:54px;color:var(--c);opacity:.55}
 .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
@@ -239,7 +239,7 @@ html{scrollbar-color:var(--line) var(--bg)}
   <div>
     <p class="avail rise" style="--d:.05s"><i></i>Open to PCB, embedded, IoT and core electronics roles</p>
     <h1 class="rise" style="--d:.15s"><em>Electronics hardware and PCB design engineer</em></h1>
-    <p class="lead rise" style="--d:.3s">Electronics engineer from Kerala who work across circuit design, PCB layout, embedded systems, IoT and hardware testing, from the bench to the finished board.</p>
+    <p class="lead rise" style="--d:.3s">Electronics engineer from Kerala. I work across circuit design, PCB layout, embedded systems, IoT and hardware testing, from the bench to the finished board.</p>
     <div class="cta rise" style="--d:.45s"><a class="btn solid" href="#projects">View my work</a><a class="btn" href="docs/Resume.pdf" download>Resume</a><a class="btn" href="#contact">Get in touch</a></div>
   </div>
   <aside class="facts rise" style="--d:.35s">
@@ -261,8 +261,8 @@ html{scrollbar-color:var(--line) var(--bg)}
   <p class="eyebrow">About</p><h2>Electronics engineer, from circuit to system</h2>
   <div class="about">
     <p>B.Tech Graduate in Electronics and Communication Engineering with hands-on experience in electronics circuit design, PCB layout, component selection, hardware integration and circuit troubleshooting. Skilled in analog and digital electronics, schematic interpretation, embedded systems and functional testing. Experienced with KiCad and Altium Designer, with academic and personal projects involving ESP32, STM32, Arduino, sensor interfaces, power circuits and PCB development.</p>
-    <p>Before my degree I worked in industry, testing connector assemblies and diagnosing faults in industrial control equipment, which shaped my approach to troubleshooting, documentation and safe working practice.</p>
-    <p><b> I am looking for electronics, PCB design, embedded, IoT and network-related roles.</b></p>
+    <p>Before and during my degree I worked in industry, testing connector assemblies and diagnosing faults in industrial control equipment, which shaped my approach to troubleshooting, documentation and safe working practice.</p>
+    <p><b>Looking for electronics, PCB design, embedded, IoT and network-related roles.</b></p>
   </div>
 </div></section>
 
@@ -293,7 +293,7 @@ html{scrollbar-color:var(--line) var(--bg)}
 </main>
 
 <footer id="contact"><div class="wrap">
-  <p class="eyebrow">Contact</p><h2>Let's talk about a role or a build.</h2>
+  <p class="eyebrow">Contact</p><h2>Let's talk about a role.</h2>
   <p class="sub" style="margin:14px 0 0">kamarnathraveendra@gmail.com &middot; Kerala, India</p>
   <div class="cta">
     <a class="btn solid" href="mailto:kamarnathraveendra@gmail.com">Email me</a>
@@ -657,7 +657,6 @@ $("filters").onclick=e=>{const k=e.target.dataset.k;if(!k)return;
 projects.forEach((p,i)=>{
   const c=cats[p.cats[0]],b=mk("button","card reveal");b.style.setProperty("--c",c.c);b.style.transitionDelay=(i%3)*90+"ms";b.dataset.cats=p.cats.join(" ");
   const shot=mk("div","shot");shot.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true">'+icons[p.icon]+'</svg>';
-  if(p.view3d){const im=new Image();im.alt="";im.loading="lazy";im.src=p.view3d;im.decoding="async";shot.classList.add("loading");im.onload=()=>shot.classList.remove("loading");im.onerror=()=>{im.remove();shot.classList.remove("loading")};shot.append(im)}
   const body=mk("div","body"),meta=mk("div","meta");meta.append(document.createElement("i"),mk("span","",c.n+" · "+p.date));
   const ul=mk("ul","chips");chips(ul,p.skills);
   body.append(meta,mk("h3","",p.title),mk("p","",p.line),ul,mk("span","hint","View details \u2192"));b.append(shot,body);
