@@ -211,6 +211,118 @@ html{scrollbar-color:var(--line) var(--bg)}
 @media(hover:none){.card:hover,.skill:hover,.cert:hover,.xcard:hover,.btn:hover{transform:none;box-shadow:none}.card:hover::after{opacity:0}}
 @media(prefers-reduced-motion:reduce){.shot.loading::before,.card.pop{animation:none}}
 @media print{.nav,.progress,.totop,.marquee,.circuit,.skip,.hero::before,.hero::after{display:none!important}.reveal,.rise,.tl li,.card{opacity:1!important;transform:none!important}body{background:#fff}}
+/* enhance.css: visual upgrade layer for the portfolio. Load AFTER the page's own <style>. */
+:root{--grad:linear-gradient(110deg,var(--accent),#e8833a 45%,var(--ai));--ease:cubic-bezier(.2,.7,.2,1)}
+
+/* intro loader (auto-hides even if JS fails) */
+.loader{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:18px;background:var(--bg);animation:ldOut .6s 2.2s forwards}
+.loader.done{opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
+.loader span{font:500 44px Fraunces,Georgia,serif;letter-spacing:.06em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise .8s var(--ease) both}
+.loader i{width:140px;height:3px;border-radius:3px;background:var(--line);overflow:hidden;position:relative}
+.loader i::after{content:"";position:absolute;inset:0;background:var(--accent);transform:translateX(-100%);animation:ldBar 1.1s .2s var(--ease) forwards}
+@keyframes ldBar{to{transform:none}}
+@keyframes ldOut{to{opacity:0;visibility:hidden}}
+
+/* ambient background */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(520px circle at 8% 12%,color-mix(in srgb,var(--accent) 10%,transparent),transparent 70%),
+ radial-gradient(620px circle at 95% 55%,color-mix(in srgb,var(--ai) 10%,transparent),transparent 70%),
+ radial-gradient(480px circle at 30% 100%,color-mix(in srgb,var(--em) 9%,transparent),transparent 70%);animation:ambient 22s ease-in-out infinite alternate}
+@keyframes ambient{to{transform:scale(1.15) translate(-2%,2%)}}
+.glow{position:fixed;left:-200px;top:-200px;width:400px;height:400px;margin:0;border-radius:50%;z-index:0;pointer-events:none;
+ background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 16%,transparent),transparent);will-change:transform}
+main,footer{position:relative;z-index:1}
+
+/* hero */
+h1 em{background:var(--grad);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shift 8s ease-in-out infinite alternate}
+@keyframes shift{to{background-position:100% 0}}
+.roles{margin-top:18px;font-size:19px;color:var(--ink);min-height:1.7em;animation:rise .9s .38s var(--ease) both}
+.roles b{font-weight:600;color:var(--accent)}
+.caret{display:inline-block;width:2px;height:1.05em;margin-left:3px;vertical-align:-3px;background:var(--accent);animation:blinkc 1s steps(1) infinite}
+@keyframes blinkc{50%{opacity:0}}
+.facts{transition:transform .25s var(--ease),box-shadow .25s;transform-style:preserve-3d;will-change:transform}
+.avail i{animation:ping 2s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--em) 55%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
+.stats>div{padding:16px 22px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--surface) 70%,transparent);backdrop-filter:blur(6px);transition:transform .3s var(--ease),border-color .3s}
+.stats>div:hover{transform:translateY(-4px);border-color:var(--accent)}
+
+/* buttons */
+.btn{position:relative;overflow:hidden;will-change:transform}
+.btn.solid::after,.btn:not(.solid)::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%)}
+.btn:hover::after{transform:translateX(120%);transition:transform .7s}
+.btn:not(.solid):hover{background:var(--ink);color:var(--bg)}
+
+/* section headings */
+h2{position:relative;padding-bottom:14px}
+h2::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:64px;border-radius:3px;background:var(--grad);transform:scaleX(0);transform-origin:0 50%;transition:transform .9s .2s var(--ease)}
+.reveal.in h2::after,footer h2::after{transform:scaleX(1)}
+.eyebrow::before{animation:grow 1s var(--ease) both}
+@keyframes grow{from{width:0}}
+
+/* project cards */
+.grid{perspective:1200px}
+.card{border-radius:20px}
+.card.in:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-8px);box-shadow:0 24px 48px -20px color-mix(in srgb,var(--c) 45%,transparent);border-color:color-mix(in srgb,var(--c) 55%,var(--line))}
+.card.in{transition:transform .15s linear,box-shadow .3s,border-color .3s,opacity .7s}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;z-index:2;background:var(--c);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--ease)}
+.card:hover::before{transform:scaleX(1)}
+.shot svg{transition:transform .5s var(--ease)}.card:hover .shot svg{transform:scale(1.15) rotate(-4deg)}
+.shot{background:radial-gradient(circle at 30% 20%,color-mix(in srgb,var(--c) 26%,var(--surface)),var(--surface) 75%)}
+.chips li{transition:transform .2s,background .2s,color .2s}.chips li:hover{transform:translateY(-2px)}
+.filter{transition:transform .2s,background .25s,color .25s,border-color .25s}.filter:hover{transform:translateY(-2px);border-color:var(--accent)}
+
+/* skills and certs */
+.skill{position:relative;overflow:hidden}
+.skill::before{content:"";position:absolute;inset:-1px;z-index:0;opacity:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0),color-mix(in srgb,var(--accent) 14%,transparent),transparent 70%);transition:opacity .3s;pointer-events:none}
+.skill:hover::before{opacity:1}
+.skill>*{position:relative}
+.cert{position:relative;border-left:3px solid var(--accent)}
+.cert:hover{border-left-color:var(--ai)}
+
+/* timelines */
+.tl{position:relative;border-left:0}
+.tl::before{content:"";position:absolute;left:0;top:6px;bottom:0;width:2px;background:var(--grad);transform:scaleY(var(--tl,0));transform-origin:50% 0;border-radius:2px}
+.tl li::before{left:-5px}
+.tl li.in::before{animation:dot 2.4s 1s ease-out infinite}
+@keyframes dot{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 50%,transparent)}70%,100%{box-shadow:0 0 0 10px transparent}}
+.tl li::after{content:"";position:absolute;left:-1px;top:0;bottom:0;width:1px;background:var(--line);z-index:-1}
+
+/* marquee second row */
+.marquee.rev{margin-top:0;border-top:0}
+.marquee.rev .track{animation-direction:reverse;animation-duration:55s}
+.marquee.rev .track span{color:var(--accent);opacity:.75}
+
+/* modals: richer entrance, staggered content */
+dialog{border:0;background:transparent;max-width:100%;max-height:100%;width:100%;height:100%;color:var(--ink)}
+dialog::backdrop{background:rgba(10,8,6,.7);backdrop-filter:blur(8px)}
+dialog[open] .modal-box{animation:pop .42s var(--ease)}
+dialog[open] .modal-box>*,dialog[open] ol>li,dialog[open] ul.points>li{animation:rise .55s var(--ease) both}
+dialog[open] .modal-box>*:nth-child(2){animation-delay:.05s}dialog[open] .modal-box>*:nth-child(3){animation-delay:.1s}
+dialog[open] .modal-box>*:nth-child(4){animation-delay:.15s}dialog[open] .modal-box>*:nth-child(5){animation-delay:.2s}
+dialog[open] .modal-box>*:nth-child(n+6){animation-delay:.25s}
+dialog[open] ol>li:nth-child(1){animation-delay:.2s}dialog[open] ol>li:nth-child(2){animation-delay:.27s}dialog[open] ol>li:nth-child(3){animation-delay:.34s}
+dialog[open] ol>li:nth-child(4){animation-delay:.41s}dialog[open] ol>li:nth-child(n+5){animation-delay:.48s}
+.modal-box{box-shadow:0 40px 80px -30px rgba(0,0,0,.6);position:relative;overflow:hidden}
+.modal-box::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--grad)}
+.close{transition:transform .3s var(--ease),border-color .2s,background .2s}.close:hover{transform:rotate(90deg);background:var(--accent-soft)}
+
+/* footer */
+footer{background:linear-gradient(180deg,var(--surface),color-mix(in srgb,var(--accent) 7%,var(--surface)))}
+footer h2{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+footer h2::after{display:none}
+.totop{background:var(--accent);color:var(--bg);border:0}.totop:hover{transform:translateY(-4px);color:var(--bg)}
+
+@media(hover:none){.card.in:hover{transform:none}.glow{display:none}}
+@media(prefers-reduced-motion:reduce){.loader,body::before,h1 em,.caret,.avail i,.tl li.in::before,.roles,dialog[open] *{animation:none!important}.loader{display:none}h2::after{transform:none}.tl::before{transform:none}.card.in:hover{transform:none}}
+@media print{.loader,.glow,body::before{display:none!important}}
+
+
+/* circuit lines: thinner, lowered, and faded out behind the text */
+.circuit{top:14%;bottom:auto;height:86%;opacity:.85;-webkit-mask-image:linear-gradient(100deg,transparent 8%,rgba(0,0,0,.35) 38%,#000 65%);mask-image:linear-gradient(100deg,transparent 8%,rgba(0,0,0,.35) 38%,#000 65%)}
+.circuit .tr path{stroke-width:1.2;opacity:.9}
+.circuit .pl path{stroke-width:1.8;opacity:1}
+.circuit .pad circle{stroke-width:1.6}
+@media(max-width:860px){.circuit{opacity:.45}}
 </style>
 </head>
 <body>
@@ -725,6 +837,94 @@ addEventListener("scroll",()=>$("toTop").classList.toggle("show",scrollY>700),{p
 $("filters").addEventListener("click",()=>{document.querySelectorAll(".card:not([hidden])").forEach((c,i)=>{c.classList.remove("pop");void c.offsetWidth;c.style.animationDelay=i*40+"ms";c.classList.add("pop")})});
 $("theme").addEventListener("click",()=>{const r=document.documentElement;r.classList.add("tx");setTimeout(()=>r.classList.remove("tx"),400)});
 const navEl=document.querySelector(".nav");addEventListener("scroll",()=>navEl.classList.toggle("scrolled",scrollY>10),{passive:true});
+</script>
+<script>
+/* enhance.js: animation layer for the portfolio. Load at the very end of <body>, after the page's own <script>. */
+(()=>{
+const rm=matchMedia("(prefers-reduced-motion: reduce)").matches,
+      fine=matchMedia("(hover:hover) and (pointer:fine)").matches,
+      $=s=>document.querySelector(s),
+      add=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html)e.innerHTML=html;return e};
+
+/* intro loader */
+const ld=add("div","loader",'<span>AKR</span><i></i>');document.body.append(ld);
+const hide=()=>{ld.classList.add("done");setTimeout(()=>ld.remove(),800)};
+addEventListener("load",()=>setTimeout(hide,rm?0:1300));
+
+/* cursor glow */
+let glow;
+if(fine&&!rm){glow=add("div","glow");document.body.append(glow)}
+
+/* typing roles under the hero paragraph */
+const lead=$(".hero .lead");
+if(lead){
+  const p=add("p","roles",'I work on <b id="rt"></b><span class="caret"></span>');lead.after(p);
+  const words=["PCB design","embedded firmware","IoT systems","power electronics","hardware testing"],el=$("#rt");
+  let w=0,c=0,del=false;
+  (function tick(){
+    const s=words[w];
+    if(rm){el.textContent=s;return}
+    c+=del?-1:1;el.textContent=s.slice(0,c);
+    let t=del?35:70;
+    if(!del&&c===s.length){del=true;t=1500}
+    else if(del&&c===0){del=false;w=(w+1)%words.length;t=300}
+    setTimeout(tick,t);
+  })();
+}
+
+/* second marquee row, scrolling the other way */
+const m=$(".marquee");
+if(m){
+  const more=["Schematic Capture","Gerber Output","Altium","Power Integrity","Isolated CAN FD","Buck Converters","Python Automation","Hardware Debugging","Mains Safety","Stackup Design","Scikit-learn","Git"];
+  const m2=add("div","marquee rev");m2.setAttribute("aria-hidden","true");
+  m2.innerHTML='<div class="track">'+[...more,...more].map(t=>"<span>"+t+"</span>").join("")+"</div>";
+  m.after(m2);
+}
+
+/* pointer effects: glow, 3D tilt, magnetic buttons, spotlight on skills */
+let raf;
+addEventListener("pointermove",e=>{
+  if(!fine||rm)return;
+  if(glow)glow.style.transform="translate("+(e.clientX-200)+"px,"+(e.clientY-200)+"px)";
+  cancelAnimationFrame(raf);
+  raf=requestAnimationFrame(()=>{
+    const t=e.target.closest?e.target:null;if(!t)return;
+    const card=t.closest(".card");
+    if(card){const r=card.getBoundingClientRect();
+      card.style.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*8+"deg");
+      card.style.setProperty("--rx",(.5-(e.clientY-r.top)/r.height)*8+"deg")}
+    const sk=t.closest(".skill");
+    if(sk){const r=sk.getBoundingClientRect();sk.style.setProperty("--mx",e.clientX-r.left+"px");sk.style.setProperty("--my",e.clientY-r.top+"px")}
+    const f=t.closest(".facts");
+    if(f){const r=f.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      f.style.transform="perspective(900px) rotateY("+x*7+"deg) rotateX("+(-y*7)+"deg)"}
+    const b=t.closest(".btn");
+    if(b){const r=b.getBoundingClientRect();
+      b.style.transform="translate("+((e.clientX-r.left-r.width/2)*.18)+"px,"+((e.clientY-r.top-r.height/2)*.28)+"px)"}
+  });
+},{passive:true});
+document.addEventListener("pointerout",e=>{
+  const t=e.target.closest?e.target:null;if(!t)return;
+  const card=t.closest(".card");if(card&&!card.contains(e.relatedTarget)){card.style.removeProperty("--rx");card.style.removeProperty("--ry")}
+  const f=t.closest(".facts");if(f&&!f.contains(e.relatedTarget))f.style.transform="";
+  const b=t.closest(".btn");if(b&&!b.contains(e.relatedTarget))b.style.transform="";
+});
+
+/* scroll effects: hero parallax and timeline line drawing */
+const hero=$(".hero"),tls=[...document.querySelectorAll(".tl")];
+function onScroll(){
+  if(hero&&!rm){const y=Math.min(scrollY,900);hero.style.setProperty("--py",y*.12+"px");
+    const circ=hero.querySelector(".circuit");if(circ)circ.style.transform="translateY("+y*.06+"px)"}
+  tls.forEach(t=>{const r=t.getBoundingClientRect(),k=Math.max(0,Math.min(1,(innerHeight*.75-r.top)/r.height));t.style.setProperty("--tl",rm?1:k)});
+}
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+/* animate the stat counters again if projects are filtered, and stagger newly shown cards */
+document.addEventListener("click",e=>{
+  if(e.target.closest(".filter"))setTimeout(()=>document.querySelectorAll(".card:not([hidden])").forEach((c,i)=>{c.style.setProperty("--rx","0deg");c.style.setProperty("--ry","0deg")}),0);
+});
+})();
+
 </script>
 </body>
 </html>
