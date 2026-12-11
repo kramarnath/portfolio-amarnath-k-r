@@ -380,7 +380,7 @@ footer h2::after{display:none}
 
 <section id="projects"><div class="wrap">
   <p class="eyebrow">Selected work</p><h2>Projects</h2>
-  <p class="sub">Tap any project for details and a link to the code.</p>
+  <p class="sub">Tap any project for details.</p>
   <div class="filters" id="filters"></div><div class="grid" id="grid"></div>
 </div></section>
 
@@ -606,8 +606,8 @@ const projects=[
     date: "April 2024",
     cats: ["pcb"],
     line: "An adjustable plus and minus linear supply for op-amp, audio and analog bench work.",
-    skills: ["LM317", "LM337", "KiCad", "2-layer PCB", "Analog power"],
-    detail: "An adjustable dual-rail linear supply built from an LM317T for the positive rail and an LM337T for the negative rail. A center-tapped transformer feeds a bridge rectifier and two large filter capacitors, and each rail is regulated and adjusted on its own with a 5 k\u03a9 potentiometer. The result is a symmetric +V, GND, \u2212V output for op-amp circuits, audio preamplifiers and general analog work. I designed the schematic and the 2-layer PCB in KiCad.",
+    skills: ["LM317", "LM337", "KiCad", "4-layer PCB", "Analog power"],
+    detail: "An adjustable dual-rail linear supply built from an LM317T for the positive rail and an LM337T for the negative rail. A center-tapped transformer feeds a bridge rectifier and two large filter capacitors, and each rail is regulated and adjusted on its own with a 5 k\u03a9 potentiometer. The result is a symmetric +V, GND, \u2212V output for op-amp circuits, audio preamplifiers and general analog work. I designed the schematic and the 4-layer PCB in KiCad.",
     steps: [
       "A center-tapped AC transformer feeds a KBU6M bridge rectifier.",
       "Two large capacitors, one per rail, smooth the rectified voltage into positive and negative unregulated rails.",
@@ -721,10 +721,10 @@ const projects=[
 ];
 
 const skills=[
-["PCB and hardware","var(--hw)","KiCad|Altium Designer|Schematic|PCB layout|ERC and DRC|Gerber files|Cadence Virtuoso|Power supplies|Motor drivers|Buck and boost converters"],
-["Embedded and firmware","var(--em)","ATmega32|STM32|Embedded C|Arduino IDE|STM32CubeIDE|Microchip Studio|UART|I2C|SPI|RS485|CAN"],
-["IoT","var(--ai)","ESP32|ESP8266|MicroPython|Thonny|HTTP|MQTT|Cloud dashboards"],
-["Python","var(--hw)","NumPy|Pandas|Scikit-learn|Matplotlib|Seaborn|Data analysis|Automation|Git and GitHub"]];
+["PCB and hardware","var(--hw)","KiCad|Altium Designer|Cadence Virtuoso|Proteus|Schematic Capture|2-, 4- & 6-Layer PCB Layout|Footprint & Library Management|Ground Pours & Stitching Vias|HV/SELV Creepage & Clearance|ERC & DRC|Gerber & Drill Generation|Circuit Design|Power Supply Design|Isolated AC-DC Supply|Current Limiting|555 Timer Circuits|Transistor/Relay Drivers|Motor drivers|Buck and boost converters|2.4 GHz ISM-band RF (Mixer, VCO, PA)|Laser/Optical Link|Hardware Testing|Circuit & Hardware Debugging|Fault Diagnosis|Oscilloscope|Multimeter|Bench Power Supply|Function Generator|Soldering"],
+["Embedded and firmware","var(--em)","Embedded C|C|Microcontrollers|STM32|ATmega32A|Sensor Interfacing|Edge Analytics|Arduino IDE|STM32CubeIDE|Microchip Studio|UART|SPI|I2C|RS-485|CAN/CAN FD|USB"],
+["IoT","var(--ai)","ESP32|ESP-12E|ESP8266|MicroPython|Thonny|MQTT|MQTT Publish/Subscribe|Wi-Fi|IoT Connectivity (Wi-Fi)|HTTP|Cloud dashboards|ThingSpeak|Telegram Bot API|Computer Hardware & Networking (G-TEC Diploma)|AWS Cloud Foundations|Linux (Basic)"],
+["Python","var(--hw)","Python (Pandas, Flask)|NumPy|Scikit-learn|XGBoost|Random Forest|Gradient Boosting|Feature Engineering|Model Evaluation (R\u00b2, MAE)|Statistical Anomaly Detection|Matplotlib|Seaborn|Data analysis|Flask|REST API|Fetch API|Streamlit|HTML|CSS|PyCharm|Git/GitHub|Automation|Technical Documentation|MS Office (Word, Excel, PowerPoint)|Malayalam (Native)|English (Professional)|Tamil (Intermediate)|Hindi (Beginner)"]];
 const experience=[
 {t:"Apprenticeship",o:"ERCMPU Ltd, Thrissur",w:"Jul 2019 to Jul 2020",p:["Operated and maintained industrial electromechanical equipment such as pump systems and control panels for a dairy processing facility.","Assisted with installation and preventive maintenance of industrial electrical equipment and PLC panels.","Diagnosed faults, logged reports and documented root causes while following safety procedures."]},
 {t:"Trainee",o:"FCI-OEN Connectors Pvt Ltd, Ernakulam",w:"Jan 2019 to Jul 2019",p:["Inspected and functionally tested connector assemblies on a production line to find hardware defects.","Helped report defect patterns to reduce the rejection rate.","Operated production machinery in a high-volume manufacturing environment."]}];
@@ -740,7 +740,11 @@ const certs=[
 ["IBM (via Coursera)","AI Developer Professional Certificate","2025"],
 ["IBM (via Coursera)","Deep Learning with PyTorch, Keras and TensorFlow","2026"],
 ["IIT Madras (via NPTEL)","Introduction to Machine Learning","2025"],
-["AWS Academy","AWS Academy Cloud Foundations","2022"]];
+["AWS Academy","AWS Academy Cloud Foundations","2022"],
+["Canonical (via LinkedIn)","Ubuntu Linux Professional Certificate","Sep 2026"],
+["UNU (via LinkedIn)","Responsible AI in a Global Context","Sep 2026"],
+["Microsoft (via LinkedIn)","Career essentials in cybersecurity","Aug 2026"],
+["Directorate General of Training (DGT)","National Apprenticeship Certificate","May 2022"]];
 
 const icons={
   anomaly:'<path d="M4 17 H44 M4 37 H44" stroke-dasharray="3 4" opacity=".55"/><path d="M4 28 H12 L16 23 L20 31 L24 27 H27 L32 9 L36 35 L40 28 H44"/><circle cx="32" cy="9" r="2.6" fill="currentColor"/>',
@@ -847,7 +851,7 @@ const rm=matchMedia("(prefers-reduced-motion: reduce)").matches,
       add=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html)e.innerHTML=html;return e};
 
 /* intro loader */
-const ld=add("div","loader",'<span>AKR</span><i></i>');document.body.append(ld);
+const ld=add("div","loader",'<span>AUR</span><i></i>');document.body.append(ld);
 const hide=()=>{ld.classList.add("done");setTimeout(()=>ld.remove(),800)};
 addEventListener("load",()=>setTimeout(hide,rm?0:1300));
 
